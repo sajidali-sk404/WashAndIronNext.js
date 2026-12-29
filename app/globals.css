@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0d1b36;
+  --color-blue: #2f54eb;
+  --color-blue-dark: #2342c4;
+  --color-lime: #c8f169;
+  --color-page: #f3f5fa;
+  --color-sky: #edf1ff;
+  --color-error: #b92b19;
+  --color-rose: #fdecea;
+  --color-muted: #4a5875;
+  --color-line: #d5dded;
+  --color-field: #8492b0;
+  --font-heading: var(--font-readex), sans-serif;
+  --font-body: var(--font-plex), sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-page);
+    color: var(--color-navy);
+    font-family: var(--font-body);
+    line-height: 1.6;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 2px;
+  }
+  button:not(:disabled), select, summary { cursor: pointer; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* The map library draws its own elements, so they are coloured here. */
+.leaflet-container { font: inherit; background: var(--color-line); }
+.leaflet-container.leaflet-container .leaflet-control-zoom a { width: 44px; height: 44px; line-height: 44px; }
+.leaflet-container .served-area { stroke: var(--color-blue); fill: var(--color-blue); fill-opacity: 0.08; }

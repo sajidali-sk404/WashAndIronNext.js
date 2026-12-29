@@ -1,0 +1,13 @@
+// The website on Cloudflare Workers. `pnpm cf:build` makes .open-next/ from the normal Next.js build.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must be the name of the Worker in the Cloudflare dashboard.
+  "name": "washandiron",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // Settings made in the dashboard stay after a deploy.
+  "keep_vars": true,
+  "observability": { "enabled": false }
+}
